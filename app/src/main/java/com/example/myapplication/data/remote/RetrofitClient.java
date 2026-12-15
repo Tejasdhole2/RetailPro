@@ -38,9 +38,9 @@ public final class RetrofitClient {
             activeBaseUrl = baseUrl;
 
             OkHttpClient refreshClient = new OkHttpClient.Builder()
-                    .connectTimeout(10, TimeUnit.SECONDS)
-                    .readTimeout(15, TimeUnit.SECONDS)
-                    .writeTimeout(15, TimeUnit.SECONDS)
+                    .connectTimeout(20, TimeUnit.SECONDS)
+                    .readTimeout(45, TimeUnit.SECONDS)
+                    .writeTimeout(30, TimeUnit.SECONDS)
                     .addInterceptor(chain -> {
                         Request req = chain.request();
                         if (!BuildConfig.DEBUG && !"https".equalsIgnoreCase(req.url().scheme())) {
@@ -58,9 +58,9 @@ public final class RetrofitClient {
                     .create(ApiService.class);
 
             OkHttpClient.Builder clientBuilder = new OkHttpClient.Builder()
-                    .connectTimeout(10, TimeUnit.SECONDS)
-                    .readTimeout(15, TimeUnit.SECONDS)
-                    .writeTimeout(15, TimeUnit.SECONDS)
+                    .connectTimeout(20, TimeUnit.SECONDS)
+                    .readTimeout(45, TimeUnit.SECONDS)
+                    .writeTimeout(30, TimeUnit.SECONDS)
                     .addInterceptor(chain -> {
                         Request original = chain.request();
                         if (!BuildConfig.DEBUG && !"https".equalsIgnoreCase(original.url().scheme())) {
