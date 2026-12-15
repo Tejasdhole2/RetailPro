@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.RetailPro" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/rp_primary</item>
+        <item name="colorOnPrimary">@color/rp_on_primary</item>
+        <item name="colorPrimaryContainer">@color/rp_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/rp_on_primary_container</item>
+
+        <item name="colorSecondary">@color/rp_secondary</item>
+        <item name="colorOnSecondary">@color/rp_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/rp_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/rp_on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/rp_background</item>
+        <item name="colorSurface">@color/rp_surface</item>
+        <item name="colorOnSurface">@color/rp_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/rp_text_secondary</item>
+        <item name="colorError">@color/rp_error</item>
+
+        <item name="materialButtonStyle">@style/Widget.RetailPro.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.RetailPro.Card</item>
+        <item name="textInputStyle">@style/Widget.RetailPro.TextInput</item>
+    </style>
+
+    <style name="Theme.MyApplication" parent="Base.Theme.RetailPro" />
+
+    <style name="Widget.RetailPro.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/rp_button_height</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">@dimen/rp_button_radius</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.RetailPro.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/rp_button_height</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">@dimen/rp_button_radius</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.RetailPro.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/rp_surface</item>
+        <item name="cardCornerRadius">@dimen/rp_card_radius</item>
+        <item name="cardElevation">@dimen/rp_card_elevation</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/rp_divider</item>
+    </style>
+
+    <style name="Widget.RetailPro.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+</resources>

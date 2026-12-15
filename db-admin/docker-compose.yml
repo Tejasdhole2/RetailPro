@@ -1,0 +1,41 @@
+services:
+  phpmyadmin:
+    image: phpmyadmin:5.2-apache
+    container_name: retailpro-db-admin-pma
+    restart: unless-stopped
+    environment:
+      PMA_HOST: ${CLOUD_MYSQL_HOST}
+      PMA_PORT: ${CLOUD_MYSQL_PORT:-3306}
+      PMA_ARBITRARY: 0
+      PMA_ABSOLUTE_URI: ${PMA_ABSOLUTE_URI}
+      PMA_CONTROLUSER: ""
+      PMA_CONTROLPASS: ""
+      UPLOAD_LIMIT: 32M
+      HIDE_PHP_VERSION: 1
+    volumes:
+      - ./phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php:ro
+      - ./certs/db-ca.pem:/etc/ssl/certs/retailpro-db-ca.pem:ro
+    networks:
+      - db_admin_internal
+    expose:
+      - "80"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: retailpro-db-admin-proxy
+    restart: unless-stopped
+    depends_on:
+      - phpmyadmin
+    ports:
+      - "${ADMIN_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs/admin.crt:/etc/nginx/certs/admin.crt:ro
+      - ./certs/admin.key:/etc/nginx/certs/admin.key:ro
+      - ./nginx/.htpasswd:/etc/nginx/.htpasswd:ro
+    networks:
+      - db_admin_internal
+
+networks:
+  db_admin_internal:
+    driver: bridge

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">रिटेलप्रो इलेक्ट्रिकल्स</string>
+    <string name="app_subtitle">इलेक्ट्रिकल शॉप बिलिंग और स्टॉक</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_bill">नया बिल</string>
+    <string name="nav_products">सामान</string>
+    <string name="nav_reports">रिपोर्ट</string>
+    <string name="nav_more">अधिक</string>
+    <string name="nav_warranties">वारंटी और सीरियल ट्रैकर</string>
+    <string name="nav_returns">रिटर्न और रिप्लेसमेंट</string>
+    <string name="nav_expenses">दुकान के खर्च</string>
+    <string name="nav_activity_history">गतिविधि इतिहास</string>
+
+    <!-- Login -->
+    <string name="login_title">रिटेलप्रो इलेक्ट्रिकल्स</string>
+    <string name="login_subtitle">इलेक्ट्रिकल दुकानों के लिए स्मार्ट POS और बारकोड बिलिंग</string>
+    <string name="hint_username">यूज़रनेम या ईमेल</string>
+    <string name="hint_password">पासवर्ड</string>
+    <string name="btn_sign_in">लॉग इन करें</string>
+    <string name="forgot_password">पासवर्ड भूल गए?</string>
+    <string name="btn_register_shop">नई दुकान? व्यवसाय खाता बनाएं</string>
+    <string name="status_checking_connection">कनेक्शन जांचा जा रहा है...</string>
+
+    <!-- Dashboard -->
+    <string name="dash_today_sales_label">आज की बिक्री</string>
+    <string name="dash_today_profit">आज का लाभ</string>
+    <string name="dash_outstanding">बकाया भुगतान</string>
+
+    <!-- Actions -->
+    <string name="action_new_bill">नया बिल</string>
+    <string name="action_add_product">उत्पाद जोड़ें</string>
+    <string name="action_scan_barcode">बारकोड स्कैन</string>
+    <string name="action_logout">लॉग आउट</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_product_photo">उत्पाद का थंबनेल चित्र</string>
+    <string name="cd_increase_qty">मात्रा बढ़ाएँ</string>
+    <string name="cd_decrease_qty">मात्रा घटाएँ</string>
+    <string name="cd_remove_item">कार्ट से आइटम हटाएँ</string>
+    <string name="cd_delete_item">रिकॉर्ड हटाएँ</string>
+    <string name="cd_edit_item">रिकॉर्ड संपादित करें</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="rp_button_height">54dp</dimen>
+    <dimen name="rp_card_radius">16dp</dimen>
+    <dimen name="rp_button_radius">12dp</dimen>
+    <dimen name="rp_card_elevation">2dp</dimen>
+</resources>

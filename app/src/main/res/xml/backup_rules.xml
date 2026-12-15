@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="retailpro_prefs.xml" />
+    <exclude domain="database" path="retailpro_cache.db" />
+    <exclude domain="database" path="retailpro_cache.db-wal" />
+    <exclude domain="database" path="retailpro_cache.db-shm" />
+</full-backup-content>

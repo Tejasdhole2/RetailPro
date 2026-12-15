@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">रिटेलप्रो इलेक्ट्रिकल्स</string>
+    <string name="app_subtitle">इलेक्ट्रिकल दुकान बिलिंग आणि स्टॉक</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">मुख्यपृष्ठ</string>
+    <string name="nav_bill">नवीन बिल</string>
+    <string name="nav_products">वस्तू</string>
+    <string name="nav_reports">अहवाल</string>
+    <string name="nav_more">अधिक</string>
+    <string name="nav_warranties">वॉरंटी आणि सिरियल ट्रॅकर</string>
+    <string name="nav_returns">परतावा आणि बदल</string>
+    <string name="nav_expenses">दुकानाचा खर्च</string>
+    <string name="nav_activity_history">क्रियाकलाप इतिहास</string>
+
+    <!-- Login -->
+    <string name="login_title">रिटेलप्रो इलेक्ट्रिकल्स</string>
+    <string name="login_subtitle">इलेक्ट्रिकल दुकानांसाठी स्मार्ट POS आणि बारकोड बिलिंग</string>
+    <string name="hint_username">युझरनेम किंवा ईमेल</string>
+    <string name="hint_password">पासवर्ड</string>
+    <string name="btn_sign_in">साइन इन करा</string>
+    <string name="forgot_password">पासवर्ड विसरलात?</string>
+    <string name="btn_register_shop">नवीन दुकान? व्यवसाय खाते तयार करा</string>
+    <string name="status_checking_connection">कनेक्शन तपासत आहे...</string>
+
+    <!-- Dashboard -->
+    <string name="dash_today_sales_label">आजची विक्री</string>
+    <string name="dash_today_profit">आजचा नफा</string>
+    <string name="dash_outstanding">येणे असलेली रक्कम</string>
+
+    <!-- Actions -->
+    <string name="action_new_bill">नवीन बिल</string>
+    <string name="action_add_product">वस्तू जोडा</string>
+    <string name="action_scan_barcode">बारकोड स्कॅन</string>
+    <string name="action_logout">लॉग आउट</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_product_photo">उत्पादनाचे लघुचित्र</string>
+    <string name="cd_increase_qty">प्रमाण वाढवा</string>
+    <string name="cd_decrease_qty">प्रमाण कमी करा</string>
+    <string name="cd_remove_item">कार्टमधून वस्तू काढा</string>
+    <string name="cd_delete_item">नोंद हटवा</string>
+    <string name="cd_edit_item">नोंद संपादित करा</string>
+</resources>

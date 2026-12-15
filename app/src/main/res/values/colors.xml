@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RetailPro Electricals Professional POS Color System -->
+    <color name="rp_primary">#155EEF</color>
+    <color name="rp_primary_dark">#004EEB</color>
+    <color name="rp_primary_container">#EFF4FF</color>
+    <color name="rp_on_primary">#FFFFFF</color>
+    <color name="rp_on_primary_container">#155EEF</color>
+
+    <color name="rp_secondary">#0F9D8A</color>
+    <color name="rp_secondary_container">#E6F7F4</color>
+    <color name="rp_on_secondary">#FFFFFF</color>
+    <color name="rp_on_secondary_container">#0A6E60</color>
+
+    <color name="rp_amber">#D97706</color>
+    <color name="rp_amber_bg">#FEF3C7</color>
+
+    <!-- Clean Surfaces & Neutral Backgrounds -->
+    <color name="rp_background">#F5F7FA</color>
+    <color name="rp_surface">#FFFFFF</color>
+    <color name="rp_surface_variant">#EEF2F6</color>
+    <color name="rp_divider">#E4E7EC</color>
+    <color name="rp_skeleton">#E2E8F0</color>
+
+    <!-- High-Contrast Navy & Slate Typography -->
+    <color name="rp_text_primary">#172B4D</color>
+    <color name="rp_text_secondary">#667085</color>
+    <color name="rp_text_muted">#667085</color>
+
+    <!-- Semantic Status Colors (paired with labels/icons) -->
+    <color name="rp_success">#15803D</color>
+    <color name="rp_success_bg">#ECFDF3</color>
+    <color name="rp_warning">#B45309</color>
+    <color name="rp_warning_bg">#FFFAEB</color>
+    <color name="rp_error">#B91C1C</color>
+    <color name="rp_error_bg">#FEF3F2</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

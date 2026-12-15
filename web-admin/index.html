@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RetailPro Electricals — Web Admin Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-badge">⚡ RetailPro Electricals</div>
+      <h1>Web Admin Console</h1>
+      <p class="subtitle">Manage products, stock, GST invoices, customers &amp; multi-shop records live.</p>
+
+      <div id="apiOverrideGroup" class="field hidden">
+        <label for="apiBaseInput">Backend HTTPS API URL</label>
+        <input id="apiBaseInput" type="url" placeholder="https://your-service.onrender.com/api" />
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUsername">Username or Email</label>
+          <input id="loginUsername" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        </div>
+        <div id="authError" class="alert error hidden"></div>
+        <button type="submit" class="btn primary full">Sign In to Shop</button>
+      </form>
+      <div class="auth-links">
+        <button id="toggleApiConfigBtn" type="button" class="link-btn">Configure API Origin</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span>⚡ RetailPro</span>
+        <small id="shopBadge">Shop</small>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="products">Products &amp; Stock</button>
+        <button class="nav-btn" data-tab="bills">Bills &amp; Invoices</button>
+        <button class="nav-btn" data-tab="customers">Customers</button>
+        <button class="nav-btn" data-tab="suppliers">Suppliers</button>
+        <button class="nav-btn" data-tab="operations">Warranties &amp; Logs</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="userBadge" class="user-chip"></div>
+        <button id="logoutBtn" class="btn ghost full" type="button">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h2 id="pageTitle">Dashboard</h2>
+        <div class="topbar-actions">
+          <span id="healthPill" class="pill">Checking API...</span>
+          <button id="refreshBtn" class="btn secondary" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section id="tab-dashboard" class="tab-panel">
+        <div id="kpiGrid" class="kpi-grid"></div>
+        <div class="card">
+          <h3>Low Stock &amp; Out-of-Stock Alerts</h3>
+          <div class="table-wrap"><table id="lowStockTable"></table></div>
+        </div>
+      </section>
+
+      <section id="tab-products" class="tab-panel hidden">
+        <div class="toolbar">
+          <input id="productSearch" type="search" placeholder="Search name, brand, model, barcode..." />
+          <button id="addProductBtn" class="btn primary" type="button">+ Add Product</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap"><table id="productsTable"></table></div>
+        </div>
+      </section>
+
+      <section id="tab-bills" class="tab-panel hidden">
+        <div class="toolbar">
+          <input id="billSearch" type="search" placeholder="Search invoice #, customer name or phone..." />
+        </div>
+        <div class="card">
+          <div class="table-wrap"><table id="billsTable"></table></div>
+        </div>
+      </section>
+
+      <section id="tab-customers" class="tab-panel hidden">
+        <div class="card">
+          <h3>Customers</h3>
+          <div class="table-wrap"><table id="customersTable"></table></div>
+        </div>
+      </section>
+
+      <section id="tab-suppliers" class="tab-panel hidden">
+        <div class="card">
+          <h3>Suppliers</h3>
+          <div class="table-wrap"><table id="suppliersTable"></table></div>
+        </div>
+      </section>
+
+      <section id="tab-operations" class="tab-panel hidden">
+        <div class="card">
+          <h3>Warranty &amp; Serial Records</h3>
+          <div class="table-wrap"><table id="warrantiesTable"></table></div>
+        </div>
+        <div class="card">
+          <h3>Admin Audit Logs</h3>
+          <div class="table-wrap"><table id="auditTable"></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="productDialog" class="modal">
+    <form id="productForm" method="dialog">
+      <h3 id="productDialogTitle">Add Product</h3>
+      <input type="hidden" id="prodId" />
+      <div class="grid-2">
+        <div class="field"><label>Name *</label><input id="prodName" required /></div>
+        <div class="field"><label>Brand</label><input id="prodBrand" /></div>
+        <div class="field"><label>Model No.</label><input id="prodModel" /></div>
+        <div class="field"><label>Barcode (optional)</label><input id="prodBarcode" /></div>
+        <div class="field"><label>Purchase Price *</label><input id="prodCost" type="number" step="0.01" required /></div>
+        <div class="field"><label>Selling Price *</label><input id="prodPrice" type="number" step="0.01" required /></div>
+        <div class="field"><label>GST %</label><input id="prodGst" type="number" step="0.01" value="18" /></div>
+        <div class="field"><label>Stock Qty *</label><input id="prodQty" type="number" min="0" value="0" required /></div>
+        <div class="field"><label>Increase Stock (+Qty)</label><input id="prodAddStock" type="number" min="0" value="0" /></div>
+        <div class="field"><label>Warranty (Months)</label><input id="prodWarranty" type="number" min="0" value="12" /></div>
+      </div>
+      <div id="prodError" class="alert error hidden"></div>
+      <div class="modal-actions">
+        <button id="cancelProdBtn" type="button" class="btn secondary">Cancel</button>
+        <button type="submit" class="btn primary">Save Product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
